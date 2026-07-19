@@ -1,4 +1,3 @@
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useCallback } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -65,104 +64,103 @@ export function SpiritualTextReader({ title, subtitle, verses, onClose }: Spirit
   }, [scale, savedScale]);
 
   return (
-    <GestureHandlerRootView style={StyleSheet.absoluteFill}>
-      <View style={styles.overlay}>
-        <BlurView intensity={40} tint="dark" style={StyleSheet.absoluteFill} />
+    <GestureHandlerRootView style={styles.root}>
+      <LinearGradient
+        colors={['#04102b', '#0c2c5c', '#154a8a', '#e0a614', '#ffe27a']}
+        start={{ x: 0.1, y: 0 }}
+        end={{ x: 0.9, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
 
-        <View
-          style={[
-            styles.panel,
-            { marginTop: insets.top + Spacing.four, marginBottom: insets.bottom + Spacing.four },
-          ]}>
-          <View style={styles.header}>
-            <Animated.Text
-              style={[styles.title, titleAnimatedStyle]}
-              accessibilityRole="header"
-              maxFontSizeMultiplier={2}>
-              {title}
-            </Animated.Text>
-            {subtitle ? (
-              <ThemedText type="small" style={styles.subtitle}>
-                {subtitle}
-              </ThemedText>
-            ) : null}
-
-            <Pressable
-              onPress={onClose}
-              accessibilityRole="button"
-              accessibilityLabel="पाठ बंद करें"
-              hitSlop={12}
-              style={styles.closeButton}>
-              <ThemedText style={styles.closeGlyph}>✕</ThemedText>
-            </Pressable>
-          </View>
-
-          <View style={styles.zoomBar}>
-            <Pressable
-              onPress={() => step(-STEP)}
-              accessibilityRole="button"
-              accessibilityLabel="अक्षर छोटे करें"
-              hitSlop={10}
-              style={styles.zoomButton}>
-              <ThemedText style={styles.zoomButtonGlyphSmall}>अ−</ThemedText>
-            </Pressable>
-            <Pressable
-              onPress={resetZoom}
-              accessibilityRole="button"
-              accessibilityLabel="मूल आकार"
-              hitSlop={10}
-              style={styles.zoomButton}>
-              <ThemedText style={styles.zoomButtonGlyph}>अ</ThemedText>
-            </Pressable>
-            <Pressable
-              onPress={() => step(STEP)}
-              accessibilityRole="button"
-              accessibilityLabel="अक्षर बड़े करें"
-              hitSlop={10}
-              style={styles.zoomButton}>
-              <ThemedText style={styles.zoomButtonGlyphLarge}>अ+</ThemedText>
-            </Pressable>
-            <ThemedText type="small" style={styles.zoomHint}>
-              👆 दो उंगलियों से चुटकी बजाकर भी आकार बदलें
+      <View
+        style={[
+          styles.panel,
+          { marginTop: insets.top + Spacing.four, marginBottom: insets.bottom + Spacing.four },
+        ]}>
+        <View style={styles.header}>
+          <Animated.Text style={[styles.title, titleAnimatedStyle]} accessibilityRole="header" maxFontSizeMultiplier={2}>
+            {title}
+          </Animated.Text>
+          {subtitle ? (
+            <ThemedText type="small" style={styles.subtitle}>
+              {subtitle}
             </ThemedText>
-          </View>
+          ) : null}
 
-          <GestureDetector gesture={pinchGesture}>
-            <ScrollView
-              style={styles.scroll}
-              contentContainerStyle={styles.scrollContent}
-              showsVerticalScrollIndicator
-              persistentScrollbar>
-              {verses.map((verse, index) => (
-                <View key={index} style={styles.verseBlock}>
-                  <Animated.Text style={[styles.verseText, verseAnimatedStyle]}>{verse}</Animated.Text>
-                  {index < verses.length - 1 ? (
-                    <View style={styles.verseDivider}>
-                      <View style={styles.dividerLine} />
-                      <ThemedText style={styles.dividerGlyph}>🪷</ThemedText>
-                      <View style={styles.dividerLine} />
-                    </View>
-                  ) : null}
-                </View>
-              ))}
-            </ScrollView>
-          </GestureDetector>
-
-          <LinearGradient
-            colors={['rgba(4,16,43,0)', 'rgba(4,16,43,0.55)']}
-            style={styles.scrollFade}
-            pointerEvents="none"
-          />
+          <Pressable
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel="पाठ बंद करें"
+            hitSlop={12}
+            style={styles.closeButton}>
+            <ThemedText style={styles.closeGlyph}>✕</ThemedText>
+          </Pressable>
         </View>
+
+        <View style={styles.zoomBar}>
+          <Pressable
+            onPress={() => step(-STEP)}
+            accessibilityRole="button"
+            accessibilityLabel="अक्षर छोटे करें"
+            hitSlop={10}
+            style={styles.zoomButton}>
+            <ThemedText style={styles.zoomButtonGlyphSmall}>अ−</ThemedText>
+          </Pressable>
+          <Pressable
+            onPress={resetZoom}
+            accessibilityRole="button"
+            accessibilityLabel="मूल आकार"
+            hitSlop={10}
+            style={styles.zoomButton}>
+            <ThemedText style={styles.zoomButtonGlyph}>अ</ThemedText>
+          </Pressable>
+          <Pressable
+            onPress={() => step(STEP)}
+            accessibilityRole="button"
+            accessibilityLabel="अक्षर बड़े करें"
+            hitSlop={10}
+            style={styles.zoomButton}>
+            <ThemedText style={styles.zoomButtonGlyphLarge}>अ+</ThemedText>
+          </Pressable>
+          <ThemedText type="small" style={styles.zoomHint}>
+            👆 दो उंगलियों से चुटकी बजाकर भी आकार बदलें
+          </ThemedText>
+        </View>
+
+        <GestureDetector gesture={pinchGesture}>
+          <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator
+            persistentScrollbar>
+            {verses.map((verse, index) => (
+              <View key={index} style={styles.verseBlock}>
+                <Animated.Text style={[styles.verseText, verseAnimatedStyle]}>{verse}</Animated.Text>
+                {index < verses.length - 1 ? (
+                  <View style={styles.verseDivider}>
+                    <View style={styles.dividerLine} />
+                    <ThemedText style={styles.dividerGlyph}>🪷</ThemedText>
+                    <View style={styles.dividerLine} />
+                  </View>
+                ) : null}
+              </View>
+            ))}
+          </ScrollView>
+        </GestureDetector>
+
+        <LinearGradient
+          colors={['rgba(4,16,43,0)', 'rgba(4,16,43,0.55)']}
+          style={styles.scrollFade}
+          pointerEvents="none"
+        />
       </View>
     </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
-  overlay: {
-    ...StyleSheet.absoluteFillObject,
-    zIndex: 100,
+  root: {
+    flex: 1,
     alignItems: 'center',
   },
   panel: {

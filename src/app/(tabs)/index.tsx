@@ -1,7 +1,8 @@
 import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useEffect, useState } from 'react';
+import { useRouter } from 'expo-router';
+import { useEffect } from 'react';
 import { Platform, Pressable, StyleProp, StyleSheet, TextStyle, View, ViewStyle } from 'react-native';
 import Animated, {
   Easing,
@@ -17,7 +18,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SpiritualTextReader } from '@/components/spiritual-text-reader';
+import { LotusEmblem } from '@/components/lotus-emblem';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 
@@ -31,8 +32,7 @@ const WEB_NAV_TOP_OFFSET = 56;
 
 const PILLAR_ROWS = [0, 1, 2, 3, 4, 5, 6];
 const FLOWER_VARIANTS = ['🌺', '🌸', '🌷', '🪷', '🌼', '🌸', '🌺'];
-const GARLAND_ITEMS = ['🌺', '🍃', '🌸', '🍃', '🌼', '🍃', '🪷', '🍃', '🌷', '🍃', '🌺', '🍃', '🌸'];
-
+const GARLAND_ITEMS = ['🌺', '🍃', '🌸', '🍃', '🌼', '🍃', '🪷', '🍃', '🌷', '🍃', '🌺', '🍃', '🌸'];const LOTUS_SIZE = 250;
 const sections = [
   {
     title: '🪔 आरती का समय',
@@ -50,15 +50,6 @@ const sections = [
     title: '🙏 परिवार से जुड़ें',
     body: 'हमारे सत्संग परिवार का हिस्सा बनें — कार्यक्रमों और सेवा के अवसरों की जानकारी पाएं।',
   },
-];
-
-// Sample stuti shown in the reader — replace with the actual chalisa/stotra text as needed.
-const SAMPLE_VERSES = [
-  'हे नाथ करुणा के सागर, चरणों में शीश झुकाऊँ।\nभव-बाधा हर लो प्रभुवर, तेरे ही गुण गाऊँ।',
-  'श्री हरिवंश चरण सरसीरुह, हिय में सदा बसाऊँ।\nप्रेम-सहित सुमिरन करके, जीवन सफल बनाऊँ।',
-  'राधावल्लभ युगल छवि, नैनन में समाई।\nजहाँ देखूँ वहीं दिखे, दोऊ की झलक सुहाई।',
-  'सत्संग में मन रम जाए, कीर्तन में सुधि खोऊँ।\nसेवा ही जीवन का सार, यही वरदान मैं माँगूँ।',
-  'शरणागत हूँ चरणन की, और न कछु जानूँ।\nहरिवंश चरण सरनम, यही रटूँ यही गाऊँ।',
 ];
 
 function DriftingGlow({ style, duration }: { style: StyleProp<ViewStyle>; duration: number }) {
@@ -197,7 +188,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const scrollY = useScrollViewOffset(scrollRef);
-  const [readerOpen, setReaderOpen] = useState(false);
+  const router = useRouter();
 
   const heroStyle = useAnimatedStyle(() => {
     const translateY = interpolate(scrollY.value, [0, HERO_FADE_RANGE], [0, -130], Extrapolation.CLAMP);
@@ -270,14 +261,19 @@ export default function HomeScreen() {
             <GateBeam />
 
             <View style={styles.heroContent}>
-              <View style={styles.mantraGlass}>
-                <LinearGradient
-                  colors={['rgba(255,255,255,0.45)', 'rgba(255,255,255,0)']}
-                  style={styles.mantraSheen}
-                />
-                <ThemedText type="title" style={styles.heroTitle}>
-                  श्री हरिवंश{'\n'}चरण शरणम्
-                </ThemedText>
+              <View style={styles.lotusStage}>
+                <LotusEmblem size={LOTUS_SIZE} />
+                <View style={styles.lotusGlassWrap} pointerEvents="none">
+                  <BlurView intensity={35} tint="light" style={styles.lotusGlass}>
+                    <LinearGradient
+                      colors={['rgba(255,255,255,0.45)', 'rgba(255,255,255,0)']}
+                      style={styles.mantraSheen}
+                    />
+                    <ThemedText type="title" style={styles.heroTitle}>
+                      श्री हरिवंश{'\n'}चरण शरणम्
+                    </ThemedText>
+                  </BlurView>
+                </View>
               </View>
 
               <MurtiFrame />
@@ -292,7 +288,7 @@ export default function HomeScreen() {
               </View>
 
               <Pressable
-                onPress={() => setReaderOpen(true)}
+                onPress={() => router.push('/read')}
                 accessibilityRole="button"
                 accessibilityLabel="पावन पाठ पढ़ें"
                 hitSlop={8}
@@ -325,15 +321,6 @@ export default function HomeScreen() {
           ))}
         </View>
       </Animated.ScrollView>
-
-      {readerOpen && (
-        <SpiritualTextReader
-          title="श्री हरिवंश स्तुति"
-          subtitle="नित्य पाठ हेतु"
-          verses={SAMPLE_VERSES}
-          onClose={() => setReaderOpen(false)}
-        />
-      )}
     </View>
   );
 }
@@ -534,14 +521,26 @@ const styles = StyleSheet.create({
   leafRight: {
     transform: [{ rotate: '45deg' }],
   },
-  mantraGlass: {
-    width: '100%',
+  lotusStage: {
+    width: LOTUS_SIZE,
+    height: LOTUS_SIZE,
+    alignSelf: 'center',
+    marginBottom: Spacing.two,
+  },
+  lotusGlassWrap: {
+    ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  lotusGlass: {
+    maxWidth: '66%',
     borderRadius: Spacing.four,
-    borderWidth: 1,
-    borderColor: 'rgba(242,211,138,0.6)',
-    backgroundColor: 'rgba(21,74,138,0.28)',
-    paddingVertical: Spacing.four,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.55)',
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.three,
+    alignItems: 'center',
     overflow: 'hidden',
   },
   mantraSheen: {
@@ -554,10 +553,12 @@ const styles = StyleSheet.create({
   heroTitle: {
     textAlign: 'center',
     color: '#FFE9A8',
-    letterSpacing: 0.5,
-    textShadowColor: 'rgba(4,16,43,0.55)',
+    fontSize: 19,
+    lineHeight: 24,
+    letterSpacing: 0.4,
+    textShadowColor: 'rgba(4,16,43,0.65)',
     textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 12,
+    textShadowRadius: 10,
   },
   heroSubtitle: {
     textAlign: 'center',
