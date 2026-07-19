@@ -30,9 +30,8 @@ const NAV_REVEAL_START = 30;
 const NAV_REVEAL_END = 170;
 const WEB_NAV_TOP_OFFSET = 56;
 
-const PILLAR_ROWS = [0, 1, 2, 3, 4, 5, 6];
-const FLOWER_VARIANTS = ['🌺', '🌸', '🌷', '🪷', '🌼', '🌸', '🌺'];
-const GARLAND_ITEMS = ['🌺', '🍃', '🌸', '🍃', '🌼', '🍃', '🪷', '🍃', '🌷', '🍃', '🌺', '🍃', '🌸'];const LOTUS_SIZE = 250;
+const GARLAND_ITEMS = ['🌺', '🍃', '🌸', '🍃', '🌼', '🍃', '🪷', '🍃', '🌷', '🍃', '🌺', '🍃', '🌸'];
+const LOTUS_SIZE = 250;
 const sections = [
   {
     title: '🪔 आरती का समय',
@@ -114,36 +113,6 @@ function FloatingLotus({ style, duration }: { style: StyleProp<TextStyle>; durat
   }));
 
   return <Animated.Text style={[styles.floatingGlyph, style, animatedStyle]}>🪷</Animated.Text>;
-}
-
-function GoldLeaf({ style }: { style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.goldLeaf, style]} />;
-}
-
-function PillarColumn({ mirrored }: { mirrored?: boolean }) {
-  return (
-    <View pointerEvents="none" style={[styles.pillarColumn, mirrored ? styles.pillarRight : styles.pillarLeft]}>
-      <View style={styles.pillarCap} />
-      <ThemedText style={styles.pillarCapFlower}>🌺</ThemedText>
-      <LinearGradient
-        colors={['#154a8a', '#0c2c5c', '#04102b']}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={styles.pillarBody}>
-        {PILLAR_ROWS.map((row) => (
-          <View key={row} style={styles.pillarMotifRow}>
-            <ThemedText style={styles.pillarLeafGlyph}>🍃</ThemedText>
-            <GoldLeaf style={mirrored ? styles.leafRight : styles.leafLeft} />
-            <ThemedText style={styles.pillarFlower}>{FLOWER_VARIANTS[row % FLOWER_VARIANTS.length]}</ThemedText>
-            <GoldLeaf style={mirrored ? styles.leafLeft : styles.leafRight} />
-            <ThemedText style={styles.pillarLeafGlyph}>🍃</ThemedText>
-          </View>
-        ))}
-      </LinearGradient>
-      <ThemedText style={styles.pillarCapFlower}>🌺</ThemedText>
-      <View style={styles.pillarBase} />
-    </View>
-  );
 }
 
 function GateBeam() {
@@ -252,8 +221,6 @@ export default function HomeScreen() {
         <View style={[styles.heroSafeArea, { paddingTop: insets.top + Spacing.six }]}>
           <Animated.View style={[styles.hero, heroStyle]}>
             <BlurView intensity={18} tint="light" style={styles.heroGlassStage} />
-            <PillarColumn />
-            <PillarColumn mirrored />
 
             <FloatingLotus duration={4200} style={styles.glyphTopLeft} />
             <FloatingLotus duration={5000} style={styles.glyphBottomRight} />
@@ -288,7 +255,7 @@ export default function HomeScreen() {
               </View>
 
               <Pressable
-                onPress={() => router.push('/read')}
+                onPress={() => router.push('/library')}
                 accessibilityRole="button"
                 accessibilityLabel="पावन पाठ पढ़ें"
                 hitSlop={8}
@@ -412,12 +379,12 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: MaxContentWidth,
     alignItems: 'center',
-    paddingHorizontal: Spacing.six + Spacing.three,
+    paddingHorizontal: Spacing.four,
     gap: Spacing.four,
   },
   gateBeamFlow: {
     width: '100%',
-    paddingHorizontal: 72,
+    paddingHorizontal: Spacing.five,
     alignItems: 'center',
     marginBottom: Spacing.three,
   },
@@ -448,78 +415,6 @@ const styles = StyleSheet.create({
   glyphBottomRight: {
     bottom: '10%',
     right: '18%',
-  },
-  pillarColumn: {
-    position: 'absolute',
-    top: '2%',
-    bottom: '2%',
-    width: 66,
-    alignItems: 'center',
-    zIndex: 1,
-  },
-  pillarLeft: {
-    left: 0,
-  },
-  pillarRight: {
-    right: 0,
-  },
-  pillarCap: {
-    width: 52,
-    height: 16,
-    borderTopLeftRadius: 26,
-    borderTopRightRadius: 26,
-    backgroundColor: '#f2c869',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.45)',
-  },
-  pillarCapFlower: {
-    fontSize: 16,
-    marginVertical: 1,
-  },
-  pillarBase: {
-    width: 60,
-    height: 18,
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
-    backgroundColor: '#f2c869',
-    borderWidth: 1,
-    borderColor: 'rgba(21,74,138,0.4)',
-  },
-  pillarBody: {
-    flex: 1,
-    width: 58,
-    borderRadius: 10,
-    justifyContent: 'space-evenly',
-    alignItems: 'center',
-    paddingVertical: Spacing.two,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.25)',
-  },
-  pillarMotifRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 1,
-  },
-  pillarFlower: {
-    fontSize: 13,
-  },
-  pillarLeafGlyph: {
-    fontSize: 10,
-  },
-  goldLeaf: {
-    width: 7,
-    height: 13,
-    backgroundColor: '#e9c873',
-    borderTopLeftRadius: 7,
-    borderBottomRightRadius: 7,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.3)',
-  },
-  leafLeft: {
-    transform: [{ rotate: '-45deg' }],
-  },
-  leafRight: {
-    transform: [{ rotate: '45deg' }],
   },
   lotusStage: {
     width: LOTUS_SIZE,

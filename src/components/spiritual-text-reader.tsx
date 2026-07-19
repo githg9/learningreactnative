@@ -5,6 +5,7 @@ import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-g
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { PillarColumn } from '@/components/pillar-column';
 import { ThemedText } from '@/components/themed-text';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 
@@ -70,6 +71,14 @@ export function SpiritualTextReader({ title, subtitle, verses, onClose }: Spirit
         start={{ x: 0.1, y: 0 }}
         end={{ x: 0.9, y: 1 }}
         style={StyleSheet.absoluteFill}
+      />
+
+      <PillarColumn
+        style={{ top: insets.top + Spacing.four, bottom: insets.bottom + Spacing.four }}
+      />
+      <PillarColumn
+        mirrored
+        style={{ top: insets.top + Spacing.four, bottom: insets.bottom + Spacing.four }}
       />
 
       <View

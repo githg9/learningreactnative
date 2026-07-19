@@ -13,7 +13,7 @@ export default function RootLayout() {
       <AnimatedSplashOverlay />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="read" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="read/[slug]" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
       </Stack>
     </ThemeProvider>
   );
